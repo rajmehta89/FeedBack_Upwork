@@ -12,7 +12,7 @@ const services = [
 const steps = ["Project", "Experience", "Permission"];
 
 function Rating({ name, label, required = false }: { name: string; label: string; required?: boolean }) {
-  return <div className="field"><label>{label}{required ? " *" : ""}</label><div className="rating">{[1, 2, 3, 4, 5].map((n) => <label key={n}><input type="radio" name={name} value={n} required={required} /><span aria-label={`${n} out of 5`}>*</span></label>)}</div></div>;
+  return <div className="field"><label>{label}{required ? " *" : ""}</label><div className="rating">{[1, 2, 3, 4, 5].map((n) => <label key={n}><input type="radio" name={name} value={n} required={required} /><span aria-label={`${n} out of 5`}>★</span></label>)}</div></div>;
 }
 
 function Choice({ name, children }: { name: string; children: ReactNode }) {
@@ -63,7 +63,7 @@ export default function FeedbackForm() {
         </section>
 
         <section className={step === 3 ? "form-step active" : "form-step"}>
-          <div className="form-step-head"><span className="kicker">Step 3 of 3</span><h2>You decide what becomes public.</h2><p className="muted">Nothing goes live automatically. I review and format approved stories for the portfolio.</p></div>
+          <div className="form-step-head"><span className="kicker">Step 3 of 3</span><h2>Choose what I can share.</h2><p className="muted">Nothing goes live automatically. I review every approved response before it reaches the portfolio.</p></div>
           <div className="permission-stack">
             <label className="permission-card"><input type="checkbox" name="permissionToPublish" /><div><strong>Publish my testimonial</strong><span>Allows the testimonial and project name to appear in the portfolio.</span></div></label>
             <label className="permission-card"><input type="checkbox" name="showName" /><div><strong>Show my name</strong><span>Otherwise the portfolio says “Verified client”.</span></div></label>
