@@ -19,7 +19,7 @@ export function getSupabase() {
 
   if (!url || !serviceRoleKey) {
     throw new Error(
-      "Missing SUPABASE_URL (or NEXT_PUBLIC_SUPABASE_URL) and SUPABASE_SERVICE_ROLE_KEY environment variables",
+      "Missing Supabase server configuration. Set NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY; the publishable key alone is not enough for server operations.",
     );
   }
 
