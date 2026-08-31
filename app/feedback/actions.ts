@@ -28,9 +28,9 @@ export async function submitFeedback(_prev: unknown, formData: FormData) {
   const parsed = schema.safeParse({
     clientName: str("clientName"), company: str("company") || undefined, role: str("role") || undefined,
     email: str("email"), website: str("website") || undefined, industry: str("industry") || undefined,
-    projectTitle: str("projectTitle"), service: str("service"), projectDuration: str("projectDuration") || undefined,
+    projectTitle: str("projectTitle"), service: str("service") || "General project work", projectDuration: str("projectDuration") || undefined,
     technologies: list("technologies"), helpedWith: list("helpedWith"), rating: num("rating"),
-    communicationRating: num("communicationRating"), qualityRating: num("qualityRating"), speedRating: num("speedRating"),
+    communicationRating: num("communicationRating") || num("rating"), qualityRating: num("qualityRating") || num("rating"), speedRating: num("speedRating") || num("rating"),
     testimonial: str("testimonial"), outcome: str("outcome") || undefined, impactMetric: str("impactMetric") || undefined,
     favoritePart: str("favoritePart") || undefined, improvement: str("improvement") || undefined,
     wouldRecommend: bool("wouldRecommend"), workAgain: bool("workAgain"), permissionToPublish: bool("permissionToPublish"),

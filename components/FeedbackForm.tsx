@@ -11,8 +11,8 @@ const services = [
 ];
 const steps = ["Project", "Experience", "Permission"];
 
-function Rating({ name, label }: { name: string; label: string }) {
-  return <div className="field"><label>{label}</label><div className="rating">{[1, 2, 3, 4, 5].map((n) => <label key={n}><input type="radio" name={name} value={n} required /><span aria-label={`${n} out of 5`}>*</span></label>)}</div></div>;
+function Rating({ name, label, required = false }: { name: string; label: string; required?: boolean }) {
+  return <div className="field"><label>{label}{required ? " *" : ""}</label><div className="rating">{[1, 2, 3, 4, 5].map((n) => <label key={n}><input type="radio" name={name} value={n} required={required} /><span aria-label={`${n} out of 5`}>*</span></label>)}</div></div>;
 }
 
 function Choice({ name, children }: { name: string; children: ReactNode }) {
@@ -40,21 +40,21 @@ export default function FeedbackForm() {
         <input name="companyFax" className="honeypot" tabIndex={-1} autoComplete="off" />
 
         <section className={step === 1 ? "form-step active" : "form-step"}>
-          <div className="form-step-head"><span className="kicker">Step 1 of 3</span><h2>What did we complete?</h2><p className="muted">Just enough context to make the feedback useful.</p></div>
+          <div className="form-step-head"><span className="kicker">Step 1 of 3</span><h2>What did we complete?</h2><p className="muted">Fields marked * are the only required ones. If a detail does not apply, leave it blank.</p></div>
           <div className="field-grid">
             <div className="field"><label>Your name *</label><input name="clientName" required placeholder="Jane Smith" /></div>
             <div className="field"><label>Work email *</label><input type="email" name="email" required placeholder="jane@company.com" /></div>
             <div className="field"><label>Company</label><input name="company" placeholder="Company name" /></div>
             <div className="field"><label>Your role</label><input name="role" placeholder="Founder, product manager..." /></div>
             <div className="field full"><label>Project or engagement *</label><input name="projectTitle" required placeholder="SaaS dashboard redesign" /></div>
-            <div className="field full"><label>Main service *</label><select name="service" required value={selectedService} onChange={updateService}><option value="" disabled>Select a service</option>{services.map((service) => <option key={service}>{service}</option>)}</select></div>
+            <div className="field full"><label>Main service <span className="label-optional">optional</span></label><select name="service" value={selectedService} onChange={updateService}><option value="">Not sure / skip</option>{services.map((service) => <option key={service}>{service}</option>)}</select></div>
           </div>
           <input type="hidden" name="technologies" value="" /><input type="hidden" name="helpedWith" value="" />
         </section>
 
         <section className={step === 2 ? "form-step active" : "form-step"}>
-          <div className="form-step-head"><span className="kicker">Step 2 of 3</span><h2>What was it like to work together?</h2><p className="muted">Specific observations are more helpful than a perfect-sounding review.</p></div>
-          <div className="field-grid rating-grid"><Rating name="rating" label="Overall experience *" /><Rating name="communicationRating" label="Communication *" /><Rating name="qualityRating" label="Quality of work *" /><Rating name="speedRating" label="Reliability & speed *" /></div>
+          <div className="form-step-head"><span className="kicker">Step 2 of 3</span><h2>What was it like to work together?</h2><p className="muted">Overall rating and a short note are enough. The detailed ratings are optional.</p></div>
+          <div className="field-grid rating-grid"><Rating name="rating" label="Overall experience" required /><Rating name="communicationRating" label="Communication" /><Rating name="qualityRating" label="Quality of work" /><Rating name="speedRating" label="Reliability & speed" /></div>
           <div className="field full space-top"><label>What would you tell someone considering this work? *</label><span className="field-help">A useful shape: the challenge, what changed, and what stood out.</span><textarea name="testimonial" required minLength={25} placeholder="We needed to... The biggest difference was..." /></div>
           <div className="field full"><label>What changed because of the work?</label><textarea name="outcome" placeholder="Faster, clearer, more stable, launch-ready..." /></div>
           <div className="field full"><label>Measurable impact <span className="label-optional">optional</span></label><input name="impactMetric" placeholder="e.g. 10 hours/week saved" /></div>
